@@ -1,1 +1,124 @@
 
+!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>DISCOVER — Connect. Share. Explore.</title>
+<style>
+:root{--bg:#f5f5f5;--card:#fff;--ink:#111;--muted:#707070;--line:#e5e5e5;--soft:#f0f0f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+header{background:#111;color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #333}
+.top{max-width:1050px;margin:auto;padding:13px 18px;display:flex;align-items:center;gap:15px}
+.logo{font-weight:900;letter-spacing:3px;font-size:22px;white-space:nowrap}
+.tag{color:#bbb;font-size:11px;letter-spacing:1px}
+.search{flex:1;max-width:420px;margin-left:auto}
+input,textarea{font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;background:#fff;color:#111}
+.search input{background:#292929;border-color:#444;color:#fff}
+button{font:inherit;border:0;border-radius:999px;padding:10px 15px;background:#111;color:#fff;cursor:pointer}
+button.secondary{background:var(--soft);color:#111}button:focus,input:focus,textarea:focus{outline:2px solid #777;outline-offset:2px}
+.layout{max-width:1050px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:210px minmax(0,1fr) 220px;gap:18px}
+.panel,.post,.composer{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.panel{padding:16px;height:max-content;position:sticky;top:78px}
+.nav{display:flex;flex-direction:column;gap:7px}.nav button{text-align:left;background:transparent;color:#222;border-radius:10px}.nav button.active,.nav button:hover{background:#eee}
+main{min-width:0}.hero{background:#111;color:white;padding:22px;border-radius:18px;margin-bottom:16px}
+.hero h1{margin:0 0 4px;font-size:25px;letter-spacing:2px}.hero p{margin:0;color:#ccc}
+.composer{padding:15px;margin-bottom:15px}.composer textarea{min-height:82px;resize:vertical;margin:10px 0}
+.composer-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.post{padding:16px;margin-bottom:14px}.posthead{display:flex;align-items:center;gap:10px}.avatar{width:39px;height:39px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:bold;flex:none}
+.handle{font-size:12px;color:var(--muted)}.posttext{white-space:pre-wrap;margin:13px 0}.postimg{width:100%;max-height:380px;object-fit:cover;border-radius:12px;background:#eee}
+.actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.actions button{font-size:13px;padding:8px 12px}
+.commentbox{display:flex;gap:8px;margin-top:10px}.commentbox input{min-width:0}.comments{font-size:13px;color:#444;margin-top:8px}.comment{padding:5px 0;border-top:1px solid #eee}
+.small{font-size:12px;color:var(--muted)}.side-title{font-weight:bold;margin:0 0 10px}.rule{height:1px;background:var(--line);margin:14px 0}
+.notice{font-size:12px;color:#555;background:#f1f1f1;padding:11px;border-radius:12px;margin-top:12px}
+.profile-card{text-align:center}.profile-card .avatar{width:62px;height:62px;margin:0 auto 9px;font-size:21px}
+.hidden{display:none!important}.empty{text-align:center;padding:28px;color:#777;background:#fff;border:1px dashed #ccc;border-radius:15px}
+footer{max-width:1050px;margin:12px auto 35px;padding:0 16px;color:#777;font-size:12px}
+.modal-back{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:10}
+.modal{background:white;border-radius:18px;padding:20px;width:min(420px,100%);max-height:90vh;overflow:auto}.modal h2{margin-top:0}
+.modal label{display:block;font-size:13px;margin:12px 0 5px}.modal .row{display:flex;gap:8px;margin-top:15px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.left,.right{position:static}.left{order:0}.right{order:2}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;padding:9px 5px;font-size:12px}.right{display:none}.panel{padding:10px}.top{flex-wrap:wrap}.search{order:3;max-width:none;flex-basis:100%}.tag{display:none}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div><div class="logo">DISCOVER</div><div class="tag">CONNECT. SHARE. EXPLORE.</div></div>
+  <div class="search"><input id="search" placeholder="Search posts in this demo…" aria-label="Search posts"></div>
+  <button id="profileBtn">My profile</button>
+</div></header>
+<div class="layout">
+  <aside class="panel left">
+    <div class="nav">
+      <button class="active" data-view="home">⌂ &nbsp; Home</button>
+      <button data-view="explore">◎ &nbsp; Explore</button>
+      <button data-view="profile">♙ &nbsp; Profile</button>
+      <button data-view="saved">☆ &nbsp; Saved</button>
+      <button data-view="about">ⓘ &nbsp; About</button>
+    </div>
+    <div class="notice"><b>Demo mode</b><br>Your posts are stored only in this browser on this device. They are not published to the internet.</div>
+  </aside>
+  <main>
+    <section class="hero"><h1>DISCOVER</h1><p>A little place to share ideas and find inspiration.</p></section>
+    <section id="composer" class="composer">
+      <b>Share something with the community</b>
+      <textarea id="postText" maxlength="500" placeholder="What's on your mind? (Please don't share private information.)"></textarea>
+      <div class="composer-row"><span class="small">Up to 500 characters · Be kind and respectful.</span><button id="publish">Publish post</button></div>
+    </section>
+    <div id="feed"></div>
+  </main>
+  <aside class="panel right">
+    <div class="profile-card"><div class="avatar" id="sideAvatar">G</div><b id="sideName">Guest</b><div class="small" id="sideHandle">@guest</div></div>
+    <div class="rule"></div><p class="side-title">Community guidelines</p>
+    <div class="small">• Be respectful.<br>• Don't share your address, school, phone number or passwords.<br>• Report bullying or unsafe content.<br>• Only connect with people you trust.</div>
+    <div class="rule"></div><button class="secondary" id="editProfile" style="width:100%">Edit demo profile</button>
+  </aside>
+</div>
+<footer>DISCOVER prototype · Not a live social network yet · Privacy and safety matter.</footer>
+<div id="modalRoot"></div>
+<script>
+const $=id=>document.getElementById(id);
+let profile=JSON.parse(localStorage.getItem('discover_profile')||'null')||{name:'Guest',handle:'guest'};
+let posts=JSON.parse(localStorage.getItem('discover_posts')||'null')||[
+ {id:1,name:'Discover Team',handle:'discover_team',text:'Welcome to the DISCOVER demo! Try creating a post, liking it, or leaving a comment.',likes:2,liked:false,comments:[],saved:false,reported:false}
+];
+let view='home';
+function save(){localStorage.setItem('discover_posts',JSON.stringify(posts));localStorage.setItem('discover_profile',JSON.stringify(profile));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function updateProfile(){ $('sideName').textContent=profile.name;$('sideHandle').textContent='@'+profile.handle;$('sideAvatar').textContent=(profile.name[0]||'G').toUpperCase();}
+function render(){
+ updateProfile();
+ const q=$('search').value.trim().toLowerCase();
+ let list=[...posts].reverse().filter(p=>(view!=='saved'||p.saved)&&(!q||(p.text+' '+p.name+' '+p.handle).toLowerCase().includes(q)));
+ if(view==='profile')list=list.filter(p=>p.handle===profile.handle);
+ if(view==='about'){$('composer').classList.add('hidden');$('feed').innerHTML='<div class="post"><h2>About DISCOVER</h2><p>This is an early front-end demo. It does not have real accounts, online storage, public posting or live messaging yet.</p><p>Before a public launch, the site needs secure sign-in, a database, privacy controls, moderation, reporting, blocking and a way to respond to safety concerns.</p></div>';return;}
+ $('composer').classList.toggle('hidden',view==='saved');
+ $('feed').innerHTML=list.length?list.map(p=>`<article class="post">
+ <div class="posthead"><div class="avatar">${esc((p.name[0]||'?').toUpperCase())}</div><div><b>${esc(p.name)}</b><div class="handle">@${esc(p.handle)}</div></div></div>
+ <div class="posttext">${esc(p.text)}</div>
+ <div class="actions"><button class="secondary" data-like="${p.id}">${p.liked?'♥':'♡'} ${p.likes} Likes</button><button class="secondary" data-save="${p.id}">${p.saved?'★ Saved':'☆ Save'}</button><button class="secondary" data-report="${p.id}">⚑ Report</button></div>
+ <div class="comments">${p.comments.map(c=>`<div class="comment"><b>${esc(c.name)}:</b> ${esc(c.text)}</div>`).join('')}</div>
+ <div class="commentbox"><input data-comment-input="${p.id}" maxlength="180" placeholder="Write a kind comment…"><button data-comment="${p.id}">Comment</button></div>
+ </article>`).join(''):'<div class="empty">Nothing here yet. Be the first to share something!</div>';
+}
+$('publish').onclick=()=>{let text=$('postText').value.trim();if(!text){alert('Write something first.');return;}posts.push({id:Date.now(),name:profile.name,handle:profile.handle,text,likes:0,liked:false,comments:[],saved:false,reported:false});$('postText').value='';save();view='home';setNav();render();};
+$('feed').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.like){let p=posts.find(x=>x.id==b.dataset.like);p.liked=!p.liked;p.likes+=p.liked?1:-1;}
+ if(b.dataset.save){let p=posts.find(x=>x.id==b.dataset.save);p.saved=!p.saved;}
+ if(b.dataset.report){let p=posts.find(x=>x.id==b.dataset.report);p.reported=true;alert('Thanks. In this demo, your report is only recorded locally. A live service needs a real moderation team.');}
+ if(b.dataset.comment){let p=posts.find(x=>x.id==b.dataset.comment),i=document.querySelector(`[data-comment-input="${b.dataset.comment}"]`),t=i.value.trim();if(t){p.comments.push({name:profile.name,text:t});i.value='';}}
+ save();render();
+});
+function setNav(){document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;setNav();render();});
+$('profileBtn').onclick=$('editProfile').onclick=()=>{
+ $('modalRoot').innerHTML=`<div class="modal-back"><div class="modal"><h2>Your demo profile</h2><label for="name">Display name</label><input id="name" maxlength="30" value="${esc(profile.name)}"><label for="handle">Username (letters and numbers)</label><input id="handle" maxlength="20" value="${esc(profile.handle)}"><p class="small">Use a nickname. Don't use your full name, school, phone number or location.</p><div class="row"><button id="saveProfile">Save profile</button><button class="secondary" id="closeModal">Cancel</button></div></div></div>`;
+ $('closeModal').onclick=()=>$('modalRoot').innerHTML='';
+ $('saveProfile').onclick=()=>{let n=$('name').value.trim(),h=$('handle').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');if(!n||!h){alert('Enter a display name and username.');return;}profile={name:n,handle:h};save();$('modalRoot').innerHTML='';render();};
+};
+$('search').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
